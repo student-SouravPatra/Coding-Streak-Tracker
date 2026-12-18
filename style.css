@@ -1,0 +1,192 @@
+/* Coding Streak Tracker - Styles */
+
+/* Reset and base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+/* Input group */
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.input-group input,
+.input-group select {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.input-group button {
+    padding: 12px 20px;
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 100px;
+    transition: background-color 0.2s ease;
+}
+
+.input-group button:hover {
+    background-color: #c0392b;
+}
+
+.input-group button:active {
+    background-color: #a93226;
+}
+
+/* Streak card */
+.streak-card {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.streak-label {
+    font-size: 14px;
+    opacity: 0.9;
+    display: block;
+    margin-bottom: 6px;
+}
+
+#streakDisplay {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.streak-unit {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Problems list */
+#problemList {
+    list-style: none;
+}
+
+.problem-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.problem-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.problem-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.problem-name {
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+}
+
+.problem-link {
+    font-size: 12px;
+    color: #3498db;
+    margin-top: 4px;
+}
+
+.problem-difficulty {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #fff;
+}
+
+.difficulty-easy { background-color: #2ecc71; }
+.difficulty-medium { background-color: #f39c12; }
+.difficulty-hard { background-color: #e74c3c; }
+
+.empty-state {
+    text-align: center;
+    color: #95a5a6;
+    padding: 32px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+    .container {
+        padding: 16px;
+    }
+    .input-group {
+        flex-direction: column;
+    }
+    .input-group input,
+    .input-group select {
+        min-width: 100%;
+    }
+    .input-group button {
+        min-width: 100%;
+    }
+}

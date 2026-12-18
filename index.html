@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Streak Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Coding Streak</h1>
+            <p class="subtitle">Log problems you solve and keep your streak alive</p>
+        </header>
+
+        <!-- Day 1: Add problem form -->
+        <div class="input-group">
+            <input type="text" id="problemInput" placeholder="Problem name (e.g. Two Sum)">
+            <input type="url" id="linkInput" placeholder="Problem link (optional)">
+            <select id="difficultySelect">
+                <option value="easy">🟢 Easy</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="hard">🔴 Hard</option>
+            </select>
+            <button id="addBtn">Log Problem</button>
+        </div>
+
+        <!-- Streak counter -->
+        <div class="streak-card">
+            <span class="streak-label">Current streak</span>
+            <span id="streakDisplay">0</span>
+            <span class="streak-unit">days</span>
+        </div>
+
+        <!-- Problems list -->
+        <ul id="problemList">
+            <!-- Problems will appear here -->
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

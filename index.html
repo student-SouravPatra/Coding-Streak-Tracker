@@ -1,42 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coding Streak Tracker</title>
+    <meta name="description" content="Coding Streak Tracker - Track your coding problems, maintain streaks, and visualize progress with AI-powered insights">
+    <title>Coding-Streak-Tracker | Top 1% Developer Project</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🔥 Coding Streak</h1>
-            <p class="subtitle">Log problems you solve and keep your streak alive</p>
-        </header>
+    <!-- Skip to content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-        <!-- Day 1: Add problem form -->
-        <div class="input-group">
-            <input type="text" id="problemInput" placeholder="Problem name (e.g. Two Sum)">
-            <input type="url" id="linkInput" placeholder="Problem link (optional)">
-            <select id="difficultySelect">
-                <option value="easy">🟢 Easy</option>
-                <option value="medium">🟡 Medium</option>
-                <option value="hard">🔴 Hard</option>
-            </select>
-            <button id="addBtn">Log Problem</button>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.71l-7.416 3.967L5.392 15.08l1.48-8.279L4.672 9.292z"/><path fill="#ff4757" d="M12 15.08l-3.668-7.568-8.332-1.151 6.064-5.828-1.48-8.279L12 3.29l7.416 3.967 7.416-3.967-1.481 8.279L13.668 9.292l-3.668 7.568z"/></svg>
+                <span>Coding-Streak-Tracker</span>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Dark Mode">
+                    <svg class="icon theme-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.42 2.26-2.25 0-4.31-1.47-5.23-3.57 1.68-.37 2.97-1.87 2.97-3.61 0-1.01-.25-1.99-.72-2.92-.02-.22-.06-.43-.06-.67 0-1.61 1.31-2.92 2.92-2.92 1.61 0 2.92 1.31 2.92 2.92A2.92 2.92 0 0 1 12 19.54c-1.61 0-2.92-1.31-2.92-2.92 0-.24.04-.47.06-.7.47-.95 1.25-1.83 2.26-2.26.44-.06.9-.1 1.36-.1z"/></svg>
+                </button>
+                <button id="export-btn" class="icon-btn" aria-label="Export data to CSV" title="Export CSV">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2c-4.3 0-8 2.8-8 6.3 0 1.1.2 2.2.6 3.2l-3.1 3.1 1.4 1.4L12 11l4.1 4.1 1.4-1.4-3.1-3.1c.4 1 .6 2.1.6 3.2 0 3.5-3.7 6.3-8 6.3S4 15.8 4 12.3c0-2.8 2.2-5.1 5-6.1V2z"/><path fill="none" d="M0 0h24v24H0z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Streak Stats Row -->
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <div class="stat-value" id="streakDisplay">0</div>
+                <div class="stat-label">Current Streak</div>
+                <div class="stat-desc">days coding</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalProblems">0</div>
+                <div class="stat-label">Problems Solved</div>
+                <div class="stat-desc">total logged</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="longestStreak">0</div>
+                <div class="stat-label">Longest Streak</div>
+                <div class="stat-desc">best record</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgPerDay">0</div>
+                <div class="stat-label">Avg Per Day</div>
+                <div class="stat-desc">problems/day</div>
+            </div>
         </div>
 
-        <!-- Streak counter -->
-        <div class="streak-card">
-            <span class="streak-label">Current streak</span>
-            <span id="streakDisplay">0</span>
-            <span class="streak-unit">days</span>
-        </div>
+        <!-- Add Problem Section -->
+        <section class="add-section">
+            <div class="add-card">
+                <h2>📝 Log Today's Problem</h2>
+                <div class="input-group">
+                    <input type="text" id="problemInput" placeholder="Problem name (e.g. Two Sum)" maxlength="100">
+                    <input type="url" id="linkInput" placeholder="Problem link (LeetCode, GFG, etc.)">
+                    <select id="difficultySelect">
+                        <option value="easy">🟢 Easy</option>
+                        <option value="medium">🟡 Medium</option>
+                        <option value="hard">🔴 Hard</option>
+                    </select>
+                    <button id="addBtn" class="btn-primary">Log Problem</button>
+                </div>
+                <div id="addFeedback" class="feedback"></div>
+            </div>
+        </section>
 
-        <!-- Problems list -->
-        <ul id="problemList">
-            <!-- Problems will appear here -->
-        </ul>
-    </div>
+        <!-- Streak Calendar Heatmap -->
+        <section class="calendar-section">
+            <div class="section-card">
+                <h2>📅 Activity Calendar</h2>
+                <p class="section-subtitle">Your coding activity over the past year</p>
+                <div class="calendar-container" id="calendarContainer">
+                    <div class="calendar-placeholder">Log problems to see your activity heatmap</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly AI Insights -->
+        <section class="insights-section">
+            <div class="insights-card">
+                <div class="insights-header">
+                    <h2>🤖 AI Weekly Review</h2>
+                    <button id="refreshInsights" class="btn-outline">Refresh Insights</button>
+                </div>
+                <div id="aiInsights" class="ai-content">
+                    <p class="ai-placeholder">Log some problems to get AI-powered insights about your coding patterns.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problems List with Search & Filter -->
+        <section class="problems-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>📋 Your Problems</h2>
+                    <div class="controls">
+                        <input type="text" id="searchInput" placeholder="Search problems...">
+                        <select id="filterDifficulty">
+                            <option value="all">All Difficulties</option>
+                            <option value="easy">🟢 Easy</option>
+                            <option value="medium">🟡 Medium</option>
+                            <option value="hard">🔴 Hard</option>
+                        </select>
+                        <button id="clearAllBtn" class="btn-danger">Clear All</button>
+                    </div>
+                </div>
+                <ul id="problemList">
+                    <li class="empty-state">No problems logged yet. Start your coding streak today!</li>
+                </ul>
+                <div id="listFooter" class="list-footer"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 <strong>Sourav Patra</strong> - Top 1% Developer</p>
+            <p>Built with ❤️ using Vibe Coding | One feature at a time</p>
+            <div class="footer-links">
+                <a href="https://github.com/student-SouravPatra" target="_blank">GitHub</a>
+                <a href="https://student-souravpatra.github.io/coding-streak-tracker/" target="_blank">Live Demo</a>
+                <a href="https://instagram.com/codingdil" target="_blank">@codingdil</a>
+            </div>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
